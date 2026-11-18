@@ -318,7 +318,7 @@ PlasmoidItem {
                     scale: solto ? 1.06 : 1
                     Behavior on scale { NumberAnimation { duration: Tema.rapido } }
                     transform: [
-                        Translate { id: deslize; y: linha.height * 0.35 },
+                        Translate { id: deslize },
                         Translate {
                             x: vaga.solto ? alca.x - vaga.x : 0
                             Behavior on x { enabled: !vaga.solto; NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
@@ -377,7 +377,7 @@ PlasmoidItem {
                         PauseAnimation { duration: Math.max(0, vaga.index) * 45 }
                         ParallelAnimation {
                             NumberAnimation { target: vaga; property: "opacity"; to: 1; duration: 260 }
-                            NumberAnimation { target: deslize; property: "y"; to: 0; duration: 420; easing.type: Easing.OutBack }
+                            NumberAnimation { target: deslize; property: "y"; from: linha.height * 0.35; to: 0; duration: 420; easing.type: Easing.OutBack }
                         }
                     }
                 }

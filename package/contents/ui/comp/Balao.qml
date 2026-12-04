@@ -18,6 +18,8 @@ PlasmaCore.Dialog {
 
     function alternar() { visible = !visible }
     onVisibleChanged: if (visible) abriu()
+    // Num arraste para outro programa a janela perde o foco sem sumir; no fim, volta a ter, para o clique fora fechar.
+    onFixoChanged: if (!fixo) Qt.callLater(() => { if (visible && !active) requestActivate() })
 
     mainItem: Item {
         id: caixa

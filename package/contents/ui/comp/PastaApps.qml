@@ -195,7 +195,8 @@ Item {
                             if (pasta.arrastavel && mouse.button === Qt.LeftButton && String(celula.imagem) === "")
                                 figura.grabToImage(resultado => celula.imagem = resultado.url)
                         }
-                        drag.onActiveChanged: if (drag.active) pasta.comecarArrasto(celula.modelData, celula.imagem)
+                        // O arraste do sistema prende tudo até soltar; começado dentro do movimento do mouse, derruba o plasmashell na volta.
+                        drag.onActiveChanged: if (drag.active) Qt.callLater(() => { if (toque.drag.active) pasta.comecarArrasto(celula.modelData, celula.imagem) })
                         onClicked: mouse => mouse.button === Qt.RightButton ? pasta.menuDoApp(celula.modelData, celula) : pasta.abrir(celula.modelData)
                     }
                 }

@@ -771,7 +771,8 @@ FocusScope {
                     else if (jaMarcado) ger.selecionar(celula.index, mouse.modifiers)
                 }
                 onDoubleClicked: mouse => { if (mouse.button === Qt.LeftButton) ger.abrirSelecao() }
-                drag.onActiveChanged: if (drag.active) ger.comecarArrasto(celula)
+                // O arraste do sistema prende tudo até soltar; começado dentro do movimento do mouse, derruba o plasmashell na volta.
+                drag.onActiveChanged: if (drag.active) Qt.callLater(() => { if (toque.drag.active) ger.comecarArrasto(celula) })
             }
         }
     }
